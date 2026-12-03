@@ -1,5 +1,5 @@
 import { useState, useRef, useEffect } from 'react';
-import { Heart, Bookmark, Share2, Copy, Check, MessageCircle, BookOpen } from 'lucide-react';
+import { Copy, Check, MessageCircle, BookOpen } from 'lucide-react';
 import ShayariCard from '../components/ShayariCard';
 import { Seo, generateShayariSeo } from '../components/seo/Seo';
 import { api, Shayari } from '../services/api';
@@ -40,8 +40,6 @@ export default function ShayariDetailPage({ shayariSlug, shayariId, onNavigate }
   const [shayari, setShayari] = useState<Shayari | null>(null);
   const [similarShayari, setSimilarShayari] = useState<Shayari[]>([]);
   const [loading, setLoading] = useState(true);
-  const [liked, setLiked] = useState(false);
-  const [saved, setSaved] = useState(false);
   const [copied, setCopied] = useState(false);
   const [comment, setComment] = useState('');
   const [activeScriptTab, setActiveScriptTab] = useState<'roman' | 'hindi' | 'urdu'>('roman');
@@ -194,7 +192,7 @@ export default function ShayariDetailPage({ shayariSlug, shayariId, onNavigate }
       />
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
         <div className="bg-white rounded-2xl shadow-lg overflow-hidden mb-8">
-          <div className="w-full h-64 md:h-[28rem] overflow-hidden bg-slate-100">
+          <div className="w-full aspect-square overflow-hidden bg-slate-100">
             <img
               src={shayari.featured_image_url || FALLBACK_IMAGE}
               alt={shayari.featured_image_alt || 'Shayari image not available'}
@@ -274,6 +272,7 @@ export default function ShayariDetailPage({ shayariSlug, shayariId, onNavigate }
           </div>
 
           <div className="flex flex-wrap items-center justify-center gap-3 sm:gap-4 pt-6 border-t border-gray-200">
+            {/* Like and Save are hidden until those features work.
             <button
               onClick={() => setLiked(!liked)}
               className={`flex items-center space-x-2 px-6 py-3 rounded-lg font-medium transition-all ${
@@ -297,6 +296,7 @@ export default function ShayariDetailPage({ shayariSlug, shayariId, onNavigate }
               <Bookmark size={20} className={saved ? 'fill-amber-700' : ''} />
               <span>Save</span>
             </button>
+            */}
 
             <button
               onClick={handleCopy}
@@ -306,10 +306,12 @@ export default function ShayariDetailPage({ shayariSlug, shayariId, onNavigate }
               <span>{copied ? 'Copied!' : 'Copy'}</span>
             </button>
 
+            {/* Share is hidden until that feature works.
             <button className="flex items-center space-x-2 px-6 py-3 bg-gray-100 text-gray-700 hover:bg-gray-200 rounded-lg font-medium transition-all">
               <Share2 size={20} />
               <span>Share</span>
             </button>
+            */}
           </div>
 
           <div className="mt-6 pt-6 border-t border-gray-200">

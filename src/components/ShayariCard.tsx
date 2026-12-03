@@ -1,4 +1,3 @@
-import { Heart, Bookmark, Share2 } from 'lucide-react';
 import { Shayari } from '../services/api';
 
 const FALLBACK_IMAGE = '/images/shayari-image-not-found.svg';
@@ -45,11 +44,11 @@ export default function ShayariCard({ shayari, onClick, showStar = false }: Shay
         className="h-full bg-white dark:bg-neutral-800 rounded-lg shadow-sm hover:shadow-lg transition-all duration-300 cursor-pointer border border-gray-100 dark:border-neutral-700 hover:-translate-y-1 relative overflow-hidden flex flex-col"
         onClick={onClick}
       >
-        <div className="w-full h-48 shrink-0 overflow-hidden bg-slate-100 dark:bg-neutral-700">
+        <div className="w-full aspect-square shrink-0 overflow-hidden bg-slate-100 dark:bg-neutral-700">
           <img
             src={shayari.featured_image_url || FALLBACK_IMAGE}
             alt={shayari.featured_image_alt || 'Shayari image not available'}
-            className="w-full h-full object-cover"
+            className="w-full h-full object-contain"
             onError={(event) => {
               if (!event.currentTarget.src.endsWith(FALLBACK_IMAGE)) {
                 event.currentTarget.src = FALLBACK_IMAGE;
@@ -87,6 +86,7 @@ export default function ShayariCard({ shayari, onClick, showStar = false }: Shay
           </span>
         </div>
 
+          {/* Like, Save and Share are hidden until those features work.
           <div className="flex items-center justify-between pt-4 mt-auto border-t border-gray-100 dark:border-neutral-700">
             <div className="flex items-center space-x-4 text-gray-500 dark:text-gray-400">
               <button className="flex items-center space-x-1 hover:text-red-500 dark:hover:text-red-400 transition-colors">
@@ -101,6 +101,7 @@ export default function ShayariCard({ shayari, onClick, showStar = false }: Shay
               <Share2 size={16} />
             </button>
           </div>
+          */}
         </div>
       </div>
     </div>
